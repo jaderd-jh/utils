@@ -41,6 +41,12 @@ export const fixiOSInputAutoZoomIn = () => {
 export const userAgent = inBrowser ? window.navigator.userAgent : ''
 
 /**
+ * 判断是否为 Windows 微信小程序的 web-view 环境
+ * @param ua 用户代理，默认使用当前浏览器的 userAgent
+ */
+export const isWeChatMiniProgramOnPC = (ua = userAgent) => /\bMiniProgramEnv\/Windows\b/i.test(ua)
+
+/**
  * 获取宿主环境信息
  * @returns {HostEnv} 宿主环境信息
  * @example
